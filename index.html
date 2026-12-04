@@ -1,66 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <link rel="stylesheet" type="text/css" href="style.css"/>
-        <title>Matthew August</title>
-    </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew August Portfolio</title>
+<meta name="description" content="Matthew August: systems and software engineer. Automated laptop imaging, test automation, computer vision and reinforcement learning research.">
+<meta name="theme-color" content="#1240e0">
+<meta property="og:title" content="Matthew August, systems & software engineer">
+<meta property="og:description" content="I turn slow, manual work into systems that run themselves. 93% faster tests, ~75% faster laptop imaging, 92 hours of training saved.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mayoisasauce.github.io/">
+<link rel="canonical" href="https://mayoisasauce.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231240e0'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a sales pitch for one engineer, confident and exact
+   IDEA   an engineering datasheet for a part you would want in your system
+   PICTURE a results board: three before/after bar charts plus brag tiles, right under the pitch
+   COLOUR white ground, near-black ink, cobalt #1240e0 bands, pale blue zones; navy-black at night
+   TYPE   Space Grotesk 600 for display and figures, Inter for text
+   LAYOUT laptop: pitch across the top with spec block right, full-bleed cobalt picture band beneath;
+          phone: pitch, buttons, picture, then spec block, all one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef1fb);--mute:light-dark(#4a5163,#a9b1c8);
+--cob:light-dark(#1240e0,#2a52f0);--cobdeep:light-dark(#0c2fae,#13277c);--zone:light-dark(#eef2ff,#111934);
+--line:light-dark(#d3d9ee,#252f4d);--link:light-dark(#1240e0,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;font-feature-settings:"cv11","ss01"}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}a{color:var(--link)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,18px,env(safe-area-inset-left,0px))}
+.band{padding-block:clamp(48px,7vw,104px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.pri{background:var(--cob);color:#fff}.pri:hover{background:var(--cobdeep)}
+.sec{background:transparent;color:var(--ink);border-color:var(--line)}.sec:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #ffb020;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-    <body>
-        <div id="main_h">
-            <h1 id="headline" class="unselectable">Matthew August</h1>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px/1 "Space Grotesk",sans-serif;letter-spacing:-.01em;flex:none}
+.mark i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--cob);color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:var(--ink);background:var(--zone)}
+.nav a.cta{color:#fff;background:var(--cob);margin-left:6px}
+@media(max-width:640px){.top .wrap{flex-wrap:wrap;gap:0;padding-block:6px}.nav{order:3;width:calc(100% + 16px);margin:0 -8px;padding-bottom:2px;justify-content:space-between;gap:0}.nav a{padding:0 8px}.nav a.cta{display:none}.mark{min-height:48px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="mark" href="#top"><i aria-hidden="true">MA</i>Matthew August</a>
+  <nav class="nav" aria-label="Sections">
+   <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#toolkit">Toolkit</a><a href="#education">Education</a><a class="cta" href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
 
-            <p id="quote">"Somewhere, something incredible is waiting to be known." <em>Carl Sagan</em></p>
-            <section id="titles_h" class="unselectable">
-                <em>
-                    <span class="tel t"><a href="/neuro/">Neuroscientist</a></span>
-                    <span class="ti t"><a href="/stack/">Stack Engineer</a></span>
-                    <span class="ti t"><a href="/ai/">AI Developer</a></span>
-                    <span class="ti t"><a href="/research/">Researcher</a></span>
-                    <span class="ter t"><a href="/contact/">Contact Me</a></span>
-                </em>
-            </section>
-        </div>
+<main id="top">
+<style>
+.hero{padding-top:clamp(36px,6vw,88px);padding-bottom:clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(36px,6.2vw,72px);margin-left:-.045em;max-width:15ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin-top:22px}
+.lede b{color:var(--ink);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.spec{margin:0;border-top:2px solid var(--ink);display:grid}
+.spec div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:500}
+@media(min-width:960px){.hero .wrap{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(40px,5vw,88px);align-items:end}}
+</style>
+<section class="hero" aria-labelledby="pitch">
+ <div class="wrap">
+  <div>
+   <h1 id="pitch">I turn slow, manual work into systems that run&nbsp;themselves.</h1>
+   <p class="lede">Systems and software engineer with a data science focus. My last two roles shipped a laptop imaging pipeline that cut setup time <b>about 75%</b> and a test library that cut execution time <b>93%</b>.</p>
+   <div class="acts">
+    <a class="btn pri" href="mailto:mja7634@rit.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Email me</a>
+    <a class="btn sec" href="#experience">See the work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+   </div>
+  </div>
+  <dl class="spec" aria-label="At a glance">
+   <div><dt>Experience</dt><dd>5+ years across software, test and systems engineering</dd></div>
+   <div><dt>Studying</dt><dd>B.S. Computer Science, RIT, graduating May 2027</dd></div>
+   <div><dt>Focus</dt><dd>Data science &amp; statistical modeling</dd></div>
+   <div><dt>Based in</dt><dd>Rochester, NY</dd></div>
+  </dl>
+ </div>
+</section>
 
-        <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="dark" data-type="VERTICAL" data-vanity="mattaugust03" data-version="v1"><a class="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/mattaugust03?trk=profile-badge"></a></div>
-            <div class="close-button" onclick="fadeOutBadge()">x</div>
-            <script>
-                
-                window.addEventListener('load', () => {
-                    const badge = document.querySelector('.LI-profile-badge');
-                    const closeButton = document.querySelector('.close-button');
-                    if (badge && closeButton) {
-                        badge.classList.add('loaded');
-                        setTimeout(() => {
-                            const closeButton = document.querySelector('.close-button');
-                            if (closeButton) {
-                                closeButton.classList.add('loaded');
-                            }
-                        }, 500);
-                    }
-                });
-            </script>
-            <script>
-                function fadeOutBadge() {
-                    const badge = document.querySelector('.badge-base');
-                    const closeButton = document.querySelector('.close-button');
-                    badge.style.transition = 'opacity 0.5s';
-                    closeButton.style.transition = 'opacity 0.5s';
-                    badge.style.opacity = '0';
-                    closeButton.style.opacity = '0';
-                    setTimeout(() => {
-                        badge.style.display = 'none';
-                        closeButton.style.display = 'none';
-                    }, 500);
-                }
-            </script>
-    </body>
+<style>
+.wins{background:var(--zone);padding-block:clamp(40px,5vw,72px)}
+.wins .top2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:last baseline;gap:10px 32px;margin-bottom:clamp(22px,3vw,36px)}
+.wins h2{font-size:clamp(28px,3.2vw,40px);margin-left:-.04em}
+.wins .top2 p{color:var(--mute);max-width:44ch;font-size:16px}
+.cards{display:grid;gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column}
+.card .n{font:600 clamp(44px,4.6vw,60px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin-left:-.06em;color:var(--link)}
+.card .n small{font-size:.55em;margin-left:.04em;letter-spacing:-.01em}
+.card .what{font-weight:600;margin-top:8px;line-height:1.35}
+.card .src{font-size:13.5px;color:var(--mute);margin-top:2px}
+.bars{display:grid;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);margin-top:auto}
+.card .what+.src{margin-bottom:22px}
+.bar .l{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mute);margin-bottom:5px}
+.bar .l b{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .t{height:14px;border-radius:4px;background:var(--zone);overflow:hidden}
+.bar .f{height:100%;border-radius:4px;background:var(--line)}
+.bar.me .f{background:var(--cob);transform-origin:left;animation:grow 1s .3s cubic-bezier(.2,.8,.2,1) both}
+.bar .hatch{background:linear-gradient(90deg,var(--line) 0 66.7%,transparent 66.7%),repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 9px)}
+@keyframes grow{from{transform:scaleX(0)}}
+.brag{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
+.brag li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.4}
+.brag b{display:block;font:600 19px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin-bottom:3px}
+.brag svg{width:26px;height:26px;flex:none;color:var(--link);margin-top:-1px}
+.brag span{color:var(--mute)}
+@media(min-width:620px){.brag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.brag{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:620px) and (max-width:959px){.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;align-items:center}.card .bars{grid-column:2;grid-row:1/4;border-top:0;padding-top:0;margin:0}}
+</style>
+<section class="wins" aria-labelledby="wins-h">
+ <div class="wrap">
+  <div class="top2"><h2 id="wins-h">Results, not just responsibilities</h2><p>Measured outcomes from my last two roles and my latest research.</p></div>
+  <div class="cards">
+   <article class="card">
+    <span class="n">93<small>%</small></span><p class="what">less test execution time</p><p class="src">Custom automation library, Mindex / Paychex</p>
+    <div class="bars" role="img" aria-label="Test execution time: previous approach 100 percent, my library 7 percent.">
+     <div class="bar"><div class="l"><span>Before</span><b>100%</b></div><div class="t"><div class="f" style="width:100%"></div></div></div>
+     <div class="bar me"><div class="l"><span>With my library</span><b>7%</b></div><div class="t"><div class="f" style="width:7%"></div></div></div>
+    </div>
+   </article>
+   <article class="card">
+    <span class="n">~75<small>%</small></span><p class="what">less time to image a laptop</p><p class="src">Zero-license imaging pipeline, Sunnking</p>
+    <div class="bars" role="img" aria-label="Time per laptop: 60 to 90 minutes before, 20 minutes with my pipeline.">
+     <div class="bar"><div class="l"><span>Before</span><b>60–90 min</b></div><div class="t"><div class="f hatch" style="width:100%"></div></div></div>
+     <div class="bar me"><div class="l"><span>With my pipeline</span><b>20 min</b></div><div class="t"><div class="f" style="width:22.2%"></div></div></div>
+    </div>
+   </article>
+   <article class="card">
+    <span class="n">92<small>h</small></span><p class="what">of training saved on one run</p><p class="src">Maximally Informed Agents research</p>
+    <div class="bars" role="img" aria-label="Training needed to reach the same performance: baseline 100 percent, informed agent about 75 percent.">
+     <div class="bar"><div class="l"><span>Baseline agent</span><b>100%</b></div><div class="t"><div class="f" style="width:100%"></div></div></div>
+     <div class="bar me"><div class="l"><span>Informed agent</span><b>~75%</b></div><div class="t"><div class="f" style="width:75%"></div></div></div>
+    </div>
+   </article>
+  </div>
+  <ul class="brag">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.2 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5M12 6v12"/></svg><div><b>$0 licensing</b><span>Replaced paid imaging software at Sunnking</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4"/></svg><div><b>On ABC-13 Rochester</b><span>DreamCapture, also in the RIT GCCIS newsletter</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 14c2 .5 3 2.2 3 5"/></svg><div><b>Team lead &amp; Scrum Master</b><span>Ran a UAT team and sprints at Mindex / Paychex</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><div><b>5+ years freelancing</b><span>Shipping for client teams since 2021</span></div></li>
+  </ul>
+ </div>
+</section>
 
-    <footer>
+<style>
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(32px,4vw,48px);margin-left:-.04em}
+.head p{color:var(--mute);max-width:58ch}
+.jobs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.job{display:grid;gap:14px;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line)}
+.job .when{font-size:14.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.job h3{font-size:clamp(24px,2.4vw,30px)}
+.job .role{font-weight:500;margin-top:6px;font-size:16px}
+.job .lead{font-size:clamp(18px,1.7vw,20px);font-weight:600;line-height:1.4;max-width:46ch}
+.job ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:9px;max-width:64ch;color:var(--ink)}
+.job li{position:relative;padding-left:22px}
+.job li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--cob)}
+.job .big{font:600 clamp(40px,4.6vw,60px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;color:var(--link)}
+.job .big small{display:block;font:500 14px/1.35 Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--zone);color:var(--ink)}
+@media(min-width:700px){.job li{padding-left:0}.job li::before{left:-20px}.job ul{margin-left:0}}
+@media(min-width:960px){.job{grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,11rem);column-gap:clamp(32px,4vw,64px);align-items:start}.job .big{text-align:left}}
+@media(max-width:959px){.job .big{display:flex;align-items:baseline;gap:12px;font-size:40px}.job .big small{margin:0;font-size:14px}}
+</style>
+<section class="band" id="experience" aria-labelledby="exp-h">
+ <div class="wrap">
+  <div class="head"><h2 id="exp-h">Experience</h2><p>Three roles, one habit: find the slow part, automate it, then own it in production.</p></div>
+  <ol class="jobs">
+   <li class="job">
+    <div><h3>Sunnking</h3><p class="role">System Engineer</p><p class="when">July 2026 – Present</p></div>
+    <div>
+     <p class="lead">Proposed, built and now run the company's automated laptop imaging pipeline.</p>
+     <ul>
+      <li>Cut average time per laptop from 60–90 minutes to 20, roughly a 75% reduction.</li>
+      <li>Removed per-image licensing costs by replacing paid imaging software, and turning down other paid options, in favor of a zero-license stack on PXE, iPXE and WinPE.</li>
+      <li>Kept it modular, so any laptop make or model works with no per-model configuration and it scales without breaking.</li>
+      <li>Own it in production: I support the technicians who use it and extend it as requirements change.</li>
+     </ul>
+     <div class="tags"><span>PXE</span><span>iPXE</span><span>WinPE</span><span>PowerShell</span><span>Windows deployment</span></div>
+    </div>
+    <p class="big">~75%<small>less time per laptop</small></p>
+   </li>
+   <li class="job">
+    <div><h3>Mindex / Paychex</h3><p class="role">Test Engineer &amp; Junior Software Engineer</p><p class="when">Jan 2025 – Jan 2026</p></div>
+    <div>
+     <p class="lead">Made testing dramatically faster and kept the team shipping on schedule.</p>
+     <ul>
+      <li>Built a custom test automation library that cut test execution time 93% and streamlined regression testing.</li>
+      <li>Led an internal UAT testing team running end-to-end integration tests to validate performance and reliability.</li>
+      <li>Served as Scrum Master: sprint boards, backlog refinement and daily stand-ups.</li>
+      <li>Presented product demos to stakeholders with technical insight and feature updates.</li>
+     </ul>
+     <div class="tags"><span>Test automation</span><span>E2E &amp; UAT</span><span>Scrum</span><span>Stakeholder demos</span></div>
+    </div>
+    <p class="big">93%<small>less test execution time</small></p>
+   </li>
+   <li class="job">
+    <div><h3>Freelance</h3><p class="role">Software Engineer</p><p class="when">June 2021 – Present</p></div>
+    <div>
+     <p class="lead">Five years of shipping for other companies' teams on short timelines.</p>
+     <ul>
+      <li>Work alongside company development teams to deliver efficient, scalable software for short-term projects.</li>
+      <li>Experience across quality assurance and DevOps.</li>
+      <li>Run several projects at once, balancing deadlines with what each client expects.</li>
+     </ul>
+     <div class="tags"><span>QA</span><span>DevOps</span><span>Client delivery</span></div>
+    </div>
+    <p class="big">5+<small>years shipping for clients</small></p>
+   </li>
+  </ol>
+ </div>
+</section>
 
-        <video id="background-video" autoplay loop muted poster="media/poster.png">
-            <source src="media/background.mp4" type="video/mp4">
-        </video>
-    </footer>
+<style>
+.work{background:var(--zone)}
+.proj{display:grid;gap:22px;padding:clamp(28px,3.5vw,48px) 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:2px solid var(--ink)}
+.proj .kind{font-size:14.5px;color:var(--mute)}
+.proj h3{font-size:clamp(26px,3vw,38px);margin:6px 0 0 -.03em}
+.pts{display:grid;gap:16px;margin:20px 0 0;max-width:62ch}
+.pts div{display:grid;gap:2px}
+.pts dt{font-weight:600;font-size:15px;color:var(--link)}
+.pts dd{margin:0}
+.fig{position:relative;border-radius:14px;background:var(--bg);border:1px solid var(--line);aspect-ratio:16/11;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Inter,sans-serif;font-size:14px;fill:var(--mute)}
+.fig .t1{font:600 15px "Space Grotesk",sans-serif;fill:var(--ink)}
+.fig .tb{font:600 26px "Space Grotesk",sans-serif;fill:var(--link)}
+.press{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.press span{font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px;border:1.5px solid var(--cob);color:var(--cob)}
+@media(min-width:900px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(36px,5vw,80px);align-items:center}.fig{align-self:stretch;aspect-ratio:auto;min-height:340px}}
+</style>
+<section class="band work" id="work" aria-labelledby="work-h">
+ <div class="wrap">
+  <div class="head"><h2 id="work-h">Research and projects</h2><p>Machine learning, computer vision and robotics, each built end to end, from collecting the data to the model to the system around it.</p></div>
 
-    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
+  <article class="proj">
+   <div>
+    <p class="kind">Research, Oct – Nov 2026</p>
+    <h3>Maximally Informed Agents</h3>
+    <dl class="pts">
+     <div><dt>Question</dt><dd>Can statistical models of an environment, handed to an agent as inputs, replace part of the experience it would otherwise have to learn from?</dd></div>
+     <div><dt>Testbed</dt><dd>An 8-player, imperfect-information game with sparse rewards and a high branching factor, deliberately hard to learn.</dd></div>
+     <div><dt>Result</dt><dd>About 25% less training to reach the same performance, saving 92 hours on my run. The final agent showed no significant difference against a higher-cost benchmark agent.</dd></div>
+    </dl>
+   </div>
+   <div class="fig" role="img" aria-label="Training needed to reach the same performance: baseline agent 100 percent, agent with environment models about 75 percent, saving 92 hours."><svg id="f-mia"></svg></div>
+  </article>
+
+  <article class="proj">
+   <div>
+    <p class="kind">Computer vision, Jul – Dec 2024</p>
+    <h3>Traffic Incident Detection</h3>
+    <dl class="pts">
+     <div><dt>Goal</dt><dd>Spot crashes from live traffic cameras and, in principle, send emergency help to the scene automatically.</dd></div>
+     <div><dt>Built</dt><dd>An embedded system that pulls public 511NY camera feeds and tracks each vehicle by its features as it passes between neighboring cameras.</dd></div>
+     <div><dt>Method</dt><dd>Designed and trained the detector, then used gating in 3D space and vector physics to work out each vehicle's speed and direction from consecutive frames.</dd></div>
+    </dl>
+   </div>
+   <div class="fig" role="img" aria-label="Diagram: one vehicle tracked across two neighboring camera views, with its speed and direction vector computed."><svg id="f-cv"></svg></div>
+  </article>
+
+  <article class="proj">
+   <div>
+    <p class="kind">Machine learning research, Mar – Sep 2023</p>
+    <h3>DreamCapture</h3>
+    <dl class="pts">
+     <div><dt>Goal</dt><dd>Record and replay dreams from brain activity, building on work by pioneering research teams in China and Japan.</dd></div>
+     <div><dt>Built</dt><dd>PyTorch and TensorFlow models over EEG and fNIRS signals, reading patterns from 5 bands across the brain.</dd></div>
+     <div><dt>Result</dt><dd>Recognizes patterns in human emotion and accurately displays emotions from EEG data.</dd></div>
+    </dl>
+    <div class="press" aria-label="Press"><span>Featured on ABC-13 Rochester</span><span>RIT GCCIS newsletter</span></div>
+   </div>
+   <div class="fig" role="img" aria-label="Diagram: five brain signal bands feed a model that outputs an emotion reading."><svg id="f-eeg"></svg></div>
+  </article>
+
+  <article class="proj">
+   <div>
+    <p class="kind">Robotics &amp; assistive tech, Aug 2024 – Present</p>
+    <h3>Perceptive Utility Pathfinder</h3>
+    <dl class="pts">
+     <div><dt>Goal</dt><dd>Give disabled people help that is consistent, reliable and personal, as an alternative to traditional service animals.</dd></div>
+     <div><dt>Built</dt><dd>Robots and helpful agents designed around everyday assistance, from the hardware up to the interface.</dd></div>
+     <div><dt>Stack</dt><dd>Python, C, React, TypeScript</dd></div>
+    </dl>
+   </div>
+   <div class="fig" role="img" aria-label="Diagram: an assistive robot plotting a path around obstacles to its person."><svg id="f-bot"></svg></div>
+  </article>
+ </div>
+</section>
+
+<style>
+.kit{display:grid;border-top:2px solid var(--ink)}
+.kit div{display:grid;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.kit h3{font:600 17px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.kit ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kit li{font-size:14.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+@media(min-width:760px){.kit div{grid-template-columns:minmax(0,13rem) minmax(0,1fr);column-gap:40px;align-items:baseline}}
+</style>
+<section class="band" id="toolkit" aria-labelledby="kit-h">
+ <div class="wrap">
+  <div class="head"><h2 id="kit-h">Toolkit</h2><p>Comfortable from assembly and CUDA up to React front ends, and from data collection to model to production.</p></div>
+  <div class="kit">
+   <div><h3>Languages</h3><ul><li>Python</li><li>JavaScript / TypeScript</li><li>Go</li><li>C / C++</li><li>C# / Java</li><li>Rust / Zig</li><li>SQL</li><li>CUDA</li><li>Assembly</li><li>HTML / CSS / PHP</li><li>Bash / Batch / PowerShell</li></ul></div>
+   <div><h3>Frameworks &amp; ML</h3><ul><li>React</li><li>Angular</li><li>Vue.js</li><li>scikit-learn</li><li>PyTorch</li><li>TensorFlow</li></ul></div>
+   <div><h3>Data science</h3><ul><li>Probability modeling</li><li>Reinforcement learning</li><li>Clustering &amp; classification</li><li>Data combinatorics</li><li>Preprocessing</li><li>Data collection from embedded systems</li><li>High-frequency data</li></ul></div>
+   <div><h3>Systems</h3><ul><li>PXE / iPXE / WinPE</li><li>Windows XP – 11</li><li>Ubuntu / Debian</li><li>macOS</li></ul></div>
+   <div><h3>Editors</h3><ul><li>VS Code</li><li>Visual Studio</li><li>Vim / Neovim</li><li>JetBrains</li><li>Notepad++</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.edu{background:var(--zone)}
+.edu .card{display:grid;gap:22px;border-top:2px solid var(--ink);padding-top:28px}
+.edu h3{font-size:clamp(24px,2.6vw,32px);margin-left:-.03em}
+.edu .meta{margin-top:8px;color:var(--mute)}
+.edu .meta b{color:var(--ink);font-weight:600}
+.course{list-style:none;margin:0;padding:0;columns:2 12rem;column-gap:32px}
+.course li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+@media(min-width:900px){.edu .card{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:clamp(36px,5vw,80px)}}
+</style>
+<section class="band edu" id="education" aria-labelledby="edu-h">
+ <div class="wrap">
+  <div class="head"><h2 id="edu-h">Education</h2></div>
+  <div class="card">
+   <div><h3>Rochester Institute of Technology</h3><p class="meta"><b>B.S. Computer Science</b>, graduating May 2027<br>Concentration in data science &amp; statistical modeling</p></div>
+   <div><p style="font-weight:600;margin-bottom:6px">Related coursework</p>
+    <ul class="course"><li>Data Mining</li><li>Intro to Artificial Intelligence</li><li>Statistics 1 &amp; 2</li><li>Mathematical Modeling</li><li>Linear Algebra</li><li>Discrete Math for Computing</li><li>System Analysis</li><li>Comp Sci for AP</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.close{background:var(--cob);color:#fff}
+.close .wrap{display:grid;gap:28px}
+.close h2{font-size:clamp(34px,5vw,60px);max-width:16ch;margin-left:-.045em}
+.close p{color:#dbe3ff;max-width:52ch;margin-top:16px}
+.mail{display:grid;gap:12px;align-content:end}
+.addr{font:600 clamp(20px,2.4vw,28px)/1.2 "Space Grotesk",sans-serif;color:#fff;overflow-wrap:anywhere;letter-spacing:-.01em}
+.close .btns{display:flex;flex-wrap:wrap;gap:12px}
+.close .pri{background:#fff;color:#0c2fae}.close .pri:hover{background:#e6ecff}
+.close .sec{color:#fff;border-color:rgba(255,255,255,.5)}.close .sec:hover{border-color:#fff}
+.close :focus-visible{outline-color:#ffd166}
+@media(min-width:900px){.close .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;column-gap:60px}}
+</style>
+<section class="band close" id="contact" aria-labelledby="ct-h">
+ <div class="wrap">
+  <div><h2 id="ct-h">Have a slow process that should run itself?</h2><p>I'm open to software, systems and data roles. Send me the problem and I'll tell you how I'd take it apart.</p></div>
+  <div class="mail">
+   <span class="addr">mja7634@rit.edu</span>
+   <div class="btns"><a class="btn pri" href="mailto:mja7634@rit.edu">Email me</a><button class="btn sec" type="button" id="copy">Copy address</button></div>
+   <div class="btns"><a class="btn sec" href="https://www.linkedin.com/in/mattaugust03" rel="noopener">LinkedIn</a><a class="btn sec" href="https://github.com/MayoIsASauce" rel="noopener">GitHub</a></div>
+   <span id="copied" role="status" style="font-size:14px;color:#dbe3ff;min-height:1.4em"></span>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+.foot{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot a{color:var(--mute)}
+.dock{display:none}
+@media(max-width:700px){
+ .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s}
+ .dock .btn{flex:1}
+ .dock.hide{transform:translateY(110%)}
+ .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<footer class="foot"><div class="wrap"><span>© 2026 Matthew August, Rochester, NY</span><span style="display:flex;gap:20px"><a href="https://www.linkedin.com/in/mattaugust03" rel="noopener">LinkedIn</a><a href="https://github.com/MayoIsASauce" rel="noopener">GitHub</a><a href="#top">Back to top</a></span></div></footer>
+<div class="dock" id="dock"><a class="btn pri" href="mailto:mja7634@rit.edu">Email Matthew</a><a class="btn sec" href="#work">Projects</a></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const draws={
+ 'f-mia':(W,H)=>{
+  const m=Math.max(20,W*.07),bw=W-m*2,bh=Math.min(46,H*.13),gap=bh*1.7,narrow=W<420,tot=44+bh*2+gap+62,top=(H-tot)/2+44;
+  const r=(y,w,fill,label,val)=>`<text x="${m}" y="${y-10}">${label}</text><rect x="${m}" y="${y}" width="${bw}" height="${bh}" rx="7" fill="var(--zone)"/><rect x="${m}" y="${y}" width="${bw*w}" height="${bh}" rx="7" fill="${fill}"/><text class="t1" x="${m+bw*w-10}" y="${y+bh/2+5}" text-anchor="end" style="fill:${fill==='var(--cob)'?'#fff':'var(--ink)'}">${val}</text>`;
+  const y2=top+bh+gap;
+  return `<text class="t1" x="${m}" y="${top-30}">Training to reach the same performance</text>`+
+   r(top,1,'var(--line)',narrow?'Baseline agent':'Baseline agent, learning from experience','100%')+
+   r(y2,.75,'var(--cob)',narrow?'With environment models':'Given statistical models as inputs','~75%')+
+   `<line x1="${m+bw*.75}" x2="${m+bw}" y1="${y2+bh+22}" y2="${y2+bh+22}" stroke="var(--cob)" stroke-width="2" stroke-dasharray="4 4"/><line x1="${m+bw*.75}" x2="${m+bw*.75}" y1="${y2+bh+14}" y2="${y2+bh+30}" stroke="var(--cob)" stroke-width="2"/><line x1="${m+bw}" x2="${m+bw}" y1="${y2+bh+14}" y2="${y2+bh+30}" stroke="var(--cob)" stroke-width="2"/>`+
+   `<text class="tb" x="${m+bw}" y="${y2+bh+62}" text-anchor="end">92 h saved</text>`;
+ },
+ 'f-cv':(W,H)=>{
+  const g=Math.max(12,W*.035),cw=(W-g*3)/2,ch=Math.min(H*.58,cw*.78),y=(H-ch)/2-8;
+  const cam=(x,i)=>{const hz=y+ch*.38;return `<g><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" fill="var(--zone)" stroke="var(--line)"/>
+   <path d="M${x} ${y+ch} L${x+cw*.42} ${hz} L${x+cw*.58} ${hz} L${x+cw} ${y+ch}Z" fill="var(--line)" opacity=".7"/>
+   <path d="M${x+cw*.5} ${hz+6} L${x+cw*.5} ${y+ch}" stroke="var(--bg)" stroke-width="3" stroke-dasharray="10 9"/>
+   <text x="${x+10}" y="${y+22}" style="font-size:13px">Camera ${i}</text>
+   <circle cx="${x+cw-16}" cy="${y+17}" r="5" fill="#e5484d"/></g>`};
+  const x1=g,x2=g*2+cw;
+  const car=(cx,cy,s)=>`<g><rect x="${cx-s}" y="${cy-s*.55}" width="${s*2}" height="${s*1.1}" rx="${s*.25}" fill="var(--cob)"/><rect x="${cx-s*1.25}" y="${cy-s*.85}" width="${s*2.5}" height="${s*1.7}" fill="none" stroke="#ffb020" stroke-width="2.5" rx="3"/></g>`;
+  const c1x=x1+cw*.66,c1y=y+ch*.78,c2x=x2+cw*.42,c2y=y+ch*.58,s=Math.max(9,cw*.075);
+  return cam(x1,1)+cam(x2,2)+car(c1x,c1y,s)+car(c2x,c2y,s*.8)+
+   `<path d="M${c1x+s*1.4} ${c1y-s*.2} Q ${(c1x+c2x)/2} ${y-14} ${c2x-s*1.2} ${c2y-s*.6}" fill="none" stroke="var(--cob)" stroke-width="2" stroke-dasharray="5 6"/>
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb020"/></marker></defs>
+   <line x1="${c2x}" y1="${c2y}" x2="${c2x+cw*.22}" y2="${c2y-ch*.2}" stroke="#ffb020" stroke-width="3" marker-end="url(#ah)"/>
+   <text class="t1" x="${g}" y="${y+ch+30}">Same vehicle, matched by features</text>
+   <text x="${g}" y="${y+ch+52}">Speed and heading from consecutive frames</text>`;
+ },
+ 'f-eeg':(W,H)=>{
+  const m=Math.max(18,W*.05),out=Math.min(150,W*.3),lw=W-m*2-out-48,n=5,rowH=(H-m*2-20)/n;let s='';
+  for(let i=0;i<n;i++){const cy=m+20+rowH*(i+.5),f=1.4+i*1.35,a=rowH*.32;let d='';
+   for(let x=0;x<=lw;x+=3)d+=(x?' L':'M')+`${m+x} ${(cy+Math.sin(x/lw*Math.PI*2*f+i)*a*(.6+.4*Math.sin(x/lw*7+i))).toFixed(1)}`;
+   s+=`<path d="${d}" fill="none" stroke="var(--cob)" stroke-width="2" opacity="${.45+i*.13}"/>`;}
+  const bx=W-m-out,by=H/2-out*.42;
+  s+=`<text x="${m}" y="${m+4}" style="font-size:13px">5 bands across the brain</text>
+   <path d="M${m+lw+8} ${H/2} L${bx-8} ${H/2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah2)"/>
+   <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+   <rect x="${bx}" y="${by}" width="${out}" height="${out*.84}" rx="12" fill="var(--cob)"/>
+   <text x="${bx+14}" y="${by+26}" style="fill:#dbe3ff;font-size:13px">Model reads</text>
+   <text x="${bx+14}" y="${by+out*.84-18}" style="fill:#fff;font:600 ${Math.min(24,out*.17)}px 'Space Grotesk',sans-serif">Emotion</text>`;
+  return s;
+ },
+ 'f-bot':(W,H)=>{
+  const R=Math.min(W,H),rx=W*.2,ry=H*.66,px=W*.8,py=H*.32,s=R*.075;
+  const obs=[[W*.42,H*.3,R*.09],[W*.55,H*.72,R*.07],[W*.7,H*.55,R*.05]].map(o=>`<circle cx="${o[0]}" cy="${o[1]}" r="${o[2]}" fill="var(--line)"/>`).join('');
+  const path=`M${rx+s*1.2} ${ry-s*.4} C ${W*.38} ${H*.58}, ${W*.5} ${H*.48}, ${W*.6} ${H*.4} S ${px-s*1.4} ${py+s*.6}, ${px-s*1.1} ${py+s*.4}`;
+  return `<rect x="0" y="0" width="${W}" height="${H}" fill="var(--bg)"/>`+
+   Array.from({length:Math.floor(W/28)},(_,i)=>`<line x1="${i*28}" x2="${i*28}" y1="0" y2="${H}" stroke="var(--zone)" stroke-width="1"/>`).join('')+obs+
+   `<path d="${path}" fill="none" stroke="var(--cob)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+   <g><rect x="${rx-s}" y="${ry-s}" width="${s*2}" height="${s*1.5}" rx="${s*.4}" fill="var(--cob)"/><rect x="${rx-s*.6}" y="${ry-s*.65}" width="${s*1.2}" height="${s*.5}" rx="${s*.25}" fill="#fff"/>
+   <circle cx="${rx-s*.3}" cy="${ry-s*.4}" r="${s*.12}" fill="var(--cob)"/><circle cx="${rx+s*.3}" cy="${ry-s*.4}" r="${s*.12}" fill="var(--cob)"/>
+   <circle cx="${rx-s*.6}" cy="${ry+s*.62}" r="${s*.3}" fill="var(--ink)"/><circle cx="${rx+s*.6}" cy="${ry+s*.62}" r="${s*.3}" fill="var(--ink)"/>
+   <line x1="${rx}" y1="${ry-s}" x2="${rx}" y2="${ry-s*1.5}" stroke="var(--cob)" stroke-width="3"/><circle cx="${rx}" cy="${ry-s*1.6}" r="${s*.18}" fill="#ffb020"/></g>
+   <g><circle cx="${px}" cy="${py-s*.9}" r="${s*.45}" fill="var(--ink)"/><path d="M${px-s*.7} ${py+s*.9} Q ${px} ${py-s*.6} ${px+s*.7} ${py+s*.9}Z" fill="var(--ink)"/></g>
+   <text class="t1" x="${rx-s}" y="${ry+s*1.9+16}">Robot</text><text class="t1" x="${px}" y="${py+s*.9+24}" text-anchor="middle">Person</text>`;
+ }
+};
+const run=svg=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=draws[svg.id](W,H);};
+const figs=[...document.querySelectorAll('.fig svg')];
+const figObs=new ResizeObserver(es=>es.forEach(e=>run(e.target)));
+figs.forEach(s=>{run(s);figObs.observe(s);});
+
+const copyBtn=document.getElementById('copy'),msg=document.getElementById('copied');
+copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('mja7634@rit.edu');msg.textContent='Copied to clipboard.';}catch(e){msg.textContent='Copy blocked here. The address is mja7634@rit.edu';}});
+
+const dock=document.getElementById('dock'),contact=document.getElementById('contact');
+if('IntersectionObserver' in window){const dockObs=new IntersectionObserver(es=>es.forEach(e=>dock.classList.toggle('hide',e.isIntersecting)),{threshold:.15});dockObs.observe(contact);}
+}
+</script>
+</body>
 </html>
