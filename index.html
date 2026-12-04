@@ -7,10 +7,10 @@
 <meta name="description" content="Matthew August: systems and software engineer. Automated laptop imaging, test automation, computer vision and reinforcement learning research.">
 <meta name="theme-color" content="#1240e0">
 <meta property="og:title" content="Matthew August, systems & software engineer">
-<meta property="og:description" content="I turn slow, manual work into systems that run themselves. 93% faster tests, ~75% faster laptop imaging, 92 hours of training saved.">
+<meta property="og:description" content="I turn slow, manual work into systems that run themselves. 93% faster tests, ~75% faster laptop imaging, ~25% less model training.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mayoisasauce.github.io/">
-<link rel="canonical" href="https://mayoisasauce.github.io/">
+<meta property="og:url" content="https://matt-august.com/">
+<link rel="canonical" href="https://matt-august.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231240e0'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,13 +56,15 @@ p{margin:0}a{color:var(--link)}
 .nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}
 .nav a:hover{color:var(--ink);background:var(--zone)}
 .nav a.cta{color:#fff;background:var(--cob);margin-left:6px}
-@media(max-width:640px){.top .wrap{flex-wrap:wrap;gap:0;padding-block:6px}.nav{order:3;width:calc(100% + 16px);margin:0 -8px;padding-bottom:2px;justify-content:space-between;gap:0}.nav a{padding:0 8px}.nav a.cta{display:none}.mark{min-height:48px}}
+.nav a.lnk{gap:5px;color:var(--ink);border:1.5px solid var(--line);margin-left:6px}.nav a.lnk svg{width:14px;height:14px}.nav a.lnk:hover{border-color:var(--ink);background:transparent}
+@media(max-width:1023px){.nav a.lnk{display:none}}
+@media(max-width:640px){.top .wrap{flex-wrap:wrap;gap:0;padding-block:6px}.nav{order:3;width:calc(100% + 16px);margin:0 -8px;padding-bottom:2px;justify-content:space-between;gap:0}.nav a{padding:0 8px}.nav a.cta,.nav a.lnk{display:none}.hli{display:none}.mark{min-height:48px}}
 </style>
 <header class="top">
  <div class="wrap">
   <a class="mark" href="#top"><i aria-hidden="true">MA</i>Matthew August</a>
   <nav class="nav" aria-label="Sections">
-   <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#toolkit">Toolkit</a><a href="#education">Education</a><a class="cta" href="#contact">Contact</a>
+   <a href="#experience">Experience</a><a href="#work">Projects</a><a href="#toolkit">Toolkit</a><a href="#education">Education</a><a class="lnk" href="https://www.linkedin.com/in/matthewaugust" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="cta" href="#contact">Contact</a>
   </nav>
  </div>
 </header>
@@ -88,6 +90,7 @@ p{margin:0}a{color:var(--link)}
    <div class="acts">
     <a class="btn pri" href="mailto:mja7634@rit.edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Email me</a>
     <a class="btn sec" href="#experience">See the work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+    <a class="btn sec hli" href="https://www.linkedin.com/in/matthewaugust" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
    </div>
   </div>
   <dl class="spec" aria-label="At a glance">
@@ -119,6 +122,8 @@ p{margin:0}a{color:var(--link)}
 .bar.me .f{background:var(--cob);transform-origin:left;animation:grow 1s .3s cubic-bezier(.2,.8,.2,1) both}
 .bar .hatch{background:linear-gradient(90deg,var(--line) 0 66.7%,transparent 66.7%),repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 9px)}
 @keyframes grow{from{transform:scaleX(0)}}
+.scale{margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.4;color:var(--mute)}
+.scale b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--ink);margin-bottom:3px}
 .brag{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
 .brag li{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.4}
 .brag b{display:block;font:600 19px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin-bottom:3px}
@@ -126,11 +131,11 @@ p{margin:0}a{color:var(--link)}
 .brag span{color:var(--mute)}
 @media(min-width:620px){.brag{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.brag{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:620px) and (max-width:959px){.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;align-items:center}.card .bars{grid-column:2;grid-row:1/4;border-top:0;padding-top:0;margin:0}}
+@media(min-width:620px) and (max-width:959px){.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;align-items:center}.card .bars{grid-column:2;grid-row:1/4;border-top:0;padding-top:0;margin:0}.card .scale{grid-column:1/-1}}
 </style>
 <section class="wins" aria-labelledby="wins-h">
  <div class="wrap">
-  <div class="top2"><h2 id="wins-h">Results, not just responsibilities</h2><p>Measured outcomes from my last two roles and my latest research.</p></div>
+  <div class="top2"><h2 id="wins-h">Results, not just responsibilities</h2><p>Measured outcomes from my last two roles and my latest research. The bold lines show what those rates add up to at scale.</p></div>
   <div class="cards">
    <article class="card">
     <span class="n">93<small>%</small></span><p class="what">less test execution time</p><p class="src">Custom automation library, Mindex / Paychex</p>
@@ -138,30 +143,48 @@ p{margin:0}a{color:var(--link)}
      <div class="bar"><div class="l"><span>Before</span><b>100%</b></div><div class="t"><div class="f" style="width:100%"></div></div></div>
      <div class="bar me"><div class="l"><span>With my library</span><b>7%</b></div><div class="t"><div class="f" style="width:7%"></div></div></div>
     </div>
+    <p class="scale"><b>~4 min</b> for a suite that used to take an hour</p>
    </article>
    <article class="card">
-    <span class="n">~75<small>%</small></span><p class="what">less time to image a laptop</p><p class="src">Zero-license imaging pipeline, Sunnking</p>
+    <span class="n">~75<small>%</small></span><p class="what">less time to image a laptop</p><p class="src">Automated imaging pipeline, Sunnking</p>
     <div class="bars" role="img" aria-label="Time per laptop: 60 to 90 minutes before, 20 minutes with my pipeline.">
      <div class="bar"><div class="l"><span>Before</span><b>60–90 min</b></div><div class="t"><div class="f hatch" style="width:100%"></div></div></div>
      <div class="bar me"><div class="l"><span>With my pipeline</span><b>20 min</b></div><div class="t"><div class="f" style="width:22.2%"></div></div></div>
     </div>
+    <p class="scale"><b>67–117 h</b> of technician time back for every 100 laptops</p>
    </article>
    <article class="card">
-    <span class="n">92<small>h</small></span><p class="what">of training saved on one run</p><p class="src">Maximally Informed Agents research</p>
+    <span class="n">~25<small>%</small></span><p class="what">less training to reach the same performance</p><p class="src">Maximally Informed Agents research</p>
     <div class="bars" role="img" aria-label="Training needed to reach the same performance: baseline 100 percent, informed agent about 75 percent.">
      <div class="bar"><div class="l"><span>Baseline agent</span><b>100%</b></div><div class="t"><div class="f" style="width:100%"></div></div></div>
      <div class="bar me"><div class="l"><span>Informed agent</span><b>~75%</b></div><div class="t"><div class="f" style="width:75%"></div></div></div>
     </div>
+    <p class="scale"><b>~920 h</b> of training saved over 10 runs like my test run, which saved 92 h</p>
    </article>
   </div>
   <ul class="brag">
-   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.2 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5M12 6v12"/></svg><div><b>$0 licensing</b><span>Replaced paid imaging software at Sunnking</span></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.2 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5M12 6v12"/></svg><div><b>No license fees</b><span>Swapped paid imaging software for a free stack, so each laptop costs nothing extra to set up</span></div></li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4"/></svg><div><b>On ABC-13 Rochester</b><span>DreamCapture, also in the RIT GCCIS newsletter</span></div></li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 14c2 .5 3 2.2 3 5"/></svg><div><b>Team lead &amp; Scrum Master</b><span>Ran a UAT team and sprints at Mindex / Paychex</span></div></li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v12H4zM9 7V5h6v2"/></svg><div><b>5+ years freelancing</b><span>Shipping for client teams since 2021</span></div></li>
   </ul>
  </div>
 </section>
+
+<style>
+.tick{position:relative;height:clamp(120px,13vw,180px);overflow:hidden;background:linear-gradient(var(--zone) 50%,var(--bg) 50%)}
+.tick.one{height:clamp(84px,9vw,120px);background:linear-gradient(var(--zone) 50%,var(--bg) 50%)}
+.strip{position:absolute;left:-10%;width:120%;top:50%;padding:clamp(10px,1.2vw,16px) 0;transform:translateY(-50%) rotate(-3.5deg);background:var(--cob);color:#fff;overflow:hidden;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.strip.b{transform:translateY(-50%) rotate(2.5deg);background:var(--ink);color:var(--bg)}
+.tick.one .strip{transform:translateY(-50%) rotate(-2deg)}
+.run{display:inline-flex;align-items:center;animation:tick 48s linear infinite;font:600 clamp(17px,2vw,24px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.01em;will-change:transform}
+.strip.b .run{animation-direction:reverse;animation-duration:56s}
+.run span{display:inline-flex;align-items:center;flex:none}
+.run span::after{content:"";width:.34em;height:.34em;margin:0 .9em;border-radius:2px;background:currentColor;opacity:.55;transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:700px){.tick:not(.one){height:150px}.tick:not(.one) .strip.b{top:32%}.tick:not(.one) .strip.a{top:66%}}
+</style>
+<div class="tick" aria-hidden="true"><div class="strip b"><div class="run"><span>Python</span><span>Computer vision</span><span>Reinforcement learning</span><span>PyTorch</span><span>PXE / iPXE / WinPE</span><span>Go</span><span>Rust</span><span>CUDA</span><span>TypeScript</span><span>Data science</span><span>Python</span><span>Computer vision</span><span>Reinforcement learning</span><span>PyTorch</span><span>PXE / iPXE / WinPE</span><span>Go</span><span>Rust</span><span>CUDA</span><span>TypeScript</span><span>Data science</span></div></div><div class="strip a"><div class="run"><span>Network-boot infrastructure</span><span>Test automation frameworks</span><span>Agile team leadership</span><span>Brain-signal machine learning</span><span>Cross-camera vehicle tracking</span><span>Game-playing AI agents</span><span>Assistive robotics</span><span>Client delivery since 2021</span><span>Network-boot infrastructure</span><span>Test automation frameworks</span><span>Agile team leadership</span><span>Brain-signal machine learning</span><span>Cross-camera vehicle tracking</span><span>Game-playing AI agents</span><span>Assistive robotics</span><span>Client delivery since 2021</span></div></div></div>
 
 <style>
 .head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
@@ -311,6 +334,8 @@ p{margin:0}a{color:var(--link)}
  </div>
 </section>
 
+<div class="tick one" aria-hidden="true"><div class="strip"><div class="run"><span>Maximally Informed Agents</span><span>Traffic Incident Detection</span><span>DreamCapture</span><span>Perceptive Utility Pathfinder</span><span>Maximally Informed Agents</span><span>Traffic Incident Detection</span><span>DreamCapture</span><span>Perceptive Utility Pathfinder</span><span>Maximally Informed Agents</span><span>Traffic Incident Detection</span><span>DreamCapture</span><span>Perceptive Utility Pathfinder</span><span>Maximally Informed Agents</span><span>Traffic Incident Detection</span><span>DreamCapture</span><span>Perceptive Utility Pathfinder</span></div></div></div>
+
 <style>
 .kit{display:grid;border-top:2px solid var(--ink)}
 .kit div{display:grid;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -365,6 +390,16 @@ p{margin:0}a{color:var(--link)}
 .close .pri{background:#fff;color:#0c2fae}.close .pri:hover{background:#e6ecff}
 .close .sec{color:#fff;border-color:rgba(255,255,255,.5)}.close .sec:hover{border-color:#fff}
 .close :focus-visible{outline-color:#ffd166}
+.li{display:flex;align-items:center;gap:14px;margin-top:10px;padding:14px 16px;border-radius:14px;background:#fff;color:#0b0d12;text-decoration:none;max-width:420px;transition:transform .15s,box-shadow .15s}
+.li:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.li .av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1240e0;color:#fff;font:600 18px/1 "Space Grotesk",sans-serif;flex:none}
+.li .who{display:grid;gap:2px;line-height:1.3;flex:1}
+.li .who b{font:600 17px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.li .who span{font-size:13.5px;color:#4a5163}
+.li .who small{font-size:13px;color:#1240e0;font-weight:600;overflow-wrap:anywhere}
+.li .go{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#eef2ff;color:#1240e0;flex:none}
+.li .go svg{width:18px;height:18px}
+#copied:empty{display:none}
 @media(min-width:900px){.close .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;column-gap:60px}}
 </style>
 <section class="band close" id="contact" aria-labelledby="ct-h">
@@ -373,8 +408,12 @@ p{margin:0}a{color:var(--link)}
   <div class="mail">
    <span class="addr">mja7634@rit.edu</span>
    <div class="btns"><a class="btn pri" href="mailto:mja7634@rit.edu">Email me</a><button class="btn sec" type="button" id="copy">Copy address</button></div>
-   <div class="btns"><a class="btn sec" href="https://www.linkedin.com/in/mattaugust03" rel="noopener">LinkedIn</a><a class="btn sec" href="https://github.com/MayoIsASauce" rel="noopener">GitHub</a></div>
    <span id="copied" role="status" style="font-size:14px;color:#dbe3ff;min-height:1.4em"></span>
+   <a class="li" href="https://www.linkedin.com/in/matthewaugust" rel="noopener" aria-label="Matthew August on LinkedIn">
+    <span class="av" aria-hidden="true">MA</span>
+    <span class="who"><b>Matthew August</b><span>Systems &amp; software engineer</span><small>View profile on LinkedIn</small></span>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+   </a>
   </div>
  </div>
 </section>
@@ -392,8 +431,8 @@ p{margin:0}a{color:var(--link)}
  .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 }
 </style>
-<footer class="foot"><div class="wrap"><span>© 2026 Matthew August, Rochester, NY</span><span style="display:flex;gap:20px"><a href="https://www.linkedin.com/in/mattaugust03" rel="noopener">LinkedIn</a><a href="https://github.com/MayoIsASauce" rel="noopener">GitHub</a><a href="#top">Back to top</a></span></div></footer>
-<div class="dock" id="dock"><a class="btn pri" href="mailto:mja7634@rit.edu">Email Matthew</a><a class="btn sec" href="#work">Projects</a></div>
+<footer class="foot"><div class="wrap"><span>© 2026 Matthew August, Rochester, NY</span><span style="display:flex;gap:20px"><a href="https://www.linkedin.com/in/matthewaugust" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></span></div></footer>
+<div class="dock" id="dock"><a class="btn pri" href="mailto:mja7634@rit.edu">Email Matthew</a><a class="btn sec" href="https://www.linkedin.com/in/matthewaugust" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
 
 <script>
 {
