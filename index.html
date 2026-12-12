@@ -24,13 +24,13 @@
    TYPE   Inter Tight 600-700 display, Inter text
    LAYOUT laptop: full-width statement, two-column sub row, scoreboard band; phone: one column, figures 2x2 */
 :root{color-scheme:dark;--bg:#09090b;--tile:#141417;--ink:#f4f4f6;--mute:#9b9ba4;--line:#26262c;--cob:#4a6cff;--cobdeep:#3355f0;--soft:#1a2142;--link:#8fa6ff;
---spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,18px)}
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,18px);--wmax:1760px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.06;text-wrap:balance;margin:0}
 p{margin:0}a{color:var(--link)}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--g)}
+.wrap{max-width:calc(var(--wmax) + 2*var(--g));margin-inline:auto;padding-inline:var(--g)}
 .band{padding-block:clamp(56px,8vw,112px)}
 .t2 .g{color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s var(--spring)}
@@ -122,13 +122,14 @@ p{margin:0}a{color:var(--link)}
 .hero .wrap{position:relative}
 .kick{font:600 15px/1.3 Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:10px}
 .kick i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
-.hero h1{font-size:clamp(46px,8vw,118px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin:22px 0 0 -.05em;max-width:14ch}
+.hero h1{font-size:clamp(46px,7.4vw,156px);font-weight:700;letter-spacing:-.045em;line-height:.98;margin:22px 0 0 -.05em;max-width:14ch}
 .hero h1 em{font-style:normal;color:var(--cob)}
 .sub{display:grid;gap:28px;margin-top:clamp(28px,4vw,48px);align-items:end}
 .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--mute);max-width:56ch}
 .lede b{color:var(--ink);font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 @media(min-width:960px){.sub{grid-template-columns:minmax(0,1.6fr) auto}.acts{justify-content:flex-end}}
+@media(min-width:1500px){.hero h1{max-width:17ch}}
 .board{list-style:none;margin:clamp(48px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 .board li{padding:28px 20px 32px 0;border-bottom:1px solid var(--line)}
 .board li:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
@@ -191,7 +192,7 @@ html.js .rv .w{display:inline-block;opacity:0;filter:blur(10px);transform:transl
 
 <style>
 .shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(22px,3vw,34px)}
-.shead h2{font-size:clamp(30px,4vw,48px);max-width:22ch;margin-left:-.03em}
+.shead h2{font-size:clamp(30px,3.3vw,76px);max-width:24ch;margin-left:-.03em}
 .shelf{position:relative}
 .arrows button{position:absolute;top:calc(50% - 12px);z-index:5;width:clamp(38px,4.2vw,56px);height:clamp(38px,4.2vw,56px);border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent),0 10px 26px rgba(0,0,0,.35);transform:translateY(-50%);transition:opacity .25s,transform .3s var(--spring),background .2s}
 .arrows .prev{left:clamp(10px,1.6vw,28px)}
@@ -204,13 +205,13 @@ html.js .rv .w{display:inline-block;opacity:0;filter:blur(10px);transform:transl
 .rail{position:relative;list-style:none;margin:0;padding:6px var(--g) 30px;display:grid;grid-auto-flow:column;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>li{scroll-snap-align:start;min-width:0;display:flex}
-@media(min-width:1240px){.rail{padding-inline:calc((100vw - 1240px)/2 + var(--g));scroll-padding-inline:calc((100vw - 1240px)/2 + var(--g))}}
+.rail{padding-inline:max(var(--g),calc((100vw - var(--wmax))/2));scroll-padding-inline:max(var(--g),calc((100vw - var(--wmax))/2))}
 .tile{position:relative;background:var(--tile);border-radius:26px;padding:28px;width:100%;box-shadow:none}
 .tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .tilt.on{transition:transform .12s linear,box-shadow .3s;box-shadow:0 24px 50px -24px rgba(12,47,174,.4)}
 </style>
 <style>
-#results .rail{grid-auto-columns:min(84vw,360px)}
+#results .rail{grid-auto-columns:min(84vw,clamp(360px,21vw,520px))}
 .res{display:flex;flex-direction:column;min-height:440px;overflow:hidden}
 .res .k{font-size:14px;font-weight:600;color:var(--mute)}
 .res .n{display:block;font:700 clamp(64px,7vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:18px 0 0 -.05em;color:var(--cob)}
@@ -366,7 +367,7 @@ html.js .num.pop .d{animation:dpop .6s var(--spring) forwards;animation-delay:ca
 </section>
 
 <style>
-#work .rail{grid-auto-columns:min(88vw,600px)}
+#work .rail{grid-auto-columns:min(88vw,clamp(600px,31vw,820px))}
 .proj{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .fig{position:relative;aspect-ratio:16/10;background:var(--bg);margin:10px 10px 0;border-radius:20px;overflow:hidden}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -403,7 +404,7 @@ html.js .num.pop .d{animation:dpop .6s var(--spring) forwards;animation-delay:ca
    </div>
   </article></li>
   <li><article class="tile proj" aria-labelledby="p2">
-   <div class="fig"><img src="img/traffic-incident.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Low-resolution roadside camera frame with tracked vehicles boxed and labeled by ID and speed. Two stopped cars are flagged in red as an incident with 0.94 confidence."></div>
+   <div class="fig"><img src="images/traffic-incident.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Low-resolution roadside camera frame with tracked vehicles boxed and labeled by ID and speed. Two stopped cars are flagged in red as an incident with 0.94 confidence."></div>
    <div class="pbody">
     <p class="kind">Computer vision, Jul – Dec 2024</p>
     <h3 id="p2">Traffic Incident Detection</h3>
@@ -760,5 +761,53 @@ document.addEventListener('click',e=>{if(mm.dataset.open==='true'&&!mm.contains(
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mm.dataset.open==='true'){setMenu(false);mmT.focus();}if(fab.dataset.open==='true'){setFab(false);fabT.focus();}});
 }
 </script>
+<style>
+/* ===== WIDE LAYOUT (1280px+): reorganize instead of stretch =====
+   Flow: each section reads left to right. Section titles sit in a left rail and stay in view,
+   the evidence fills the right. The hero pairs the claim (left) with the numbers (right). */
+@media(min-width:1280px){
+ /* hero: claim on the left, scoreboard stacked on the right, pitch + CTAs under the claim */
+ .hero .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(56px,5vw,128px);grid-template-areas:"kick kick" "h1 board" "sub board";align-items:end}
+ .kick{grid-area:kick}
+ .hero h1{grid-area:h1;max-width:none;font-size:clamp(64px,5.3vw,132px)}
+ .sub{grid-area:sub;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .board{grid-area:board;align-self:end;margin:0;border-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .board{row-gap:clamp(28px,2.6vw,48px);column-gap:clamp(28px,2.6vw,56px)}
+ .board li,.board li:first-child,.board li:nth-child(2n){padding:0;border:0}
+ .board .n{font-size:clamp(52px,4vw,96px)}
+ .hero{padding-bottom:clamp(24px,3vw,56px)}
+
+ /* Results: no shelf on wide screens, all four results laid out at once */
+ #results .rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr);overflow:visible}
+
+
+ /* Projects: 2 x 2 grid, picture beside the write-up */
+ #work .rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+
+ /* Toolkit on the left, Education beside it */
+ #toolkit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,5vw,120px);align-items:start}
+ #toolkit .wrap>*{grid-column:1}
+ #toolkit .edu{grid-column:2;grid-row:1/span 4;margin-top:0}
+ .edu .tile{grid-template-columns:minmax(0,1fr)}
+ #toolkit .edu h2{font-size:clamp(30px,3.3vw,76px)!important}
+ .sub{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}
+}
+@media(min-width:1600px){
+ .sub{grid-template-columns:minmax(0,1fr) auto}
+ #experience .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(48px,5vw,120px);align-items:start}
+ #experience .shead{position:sticky;top:110px;margin:0}
+ #experience .shead h2{max-width:13ch}
+ .row{grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,10rem)}
+ #work .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ #work .proj .fig{margin:10px;aspect-ratio:4/5}
+ #work .pbody{padding:30px 30px 30px 14px}
+ #work .fig img{object-position:58% 50%}
+}
+@media(min-width:1280px) and (max-width:1599px){
+ #results .rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #results .rail>li:last-child{grid-column:1/-1}
+ #results .also{min-height:0}#results .also ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+}
+</style>
 </body>
 </html>
