@@ -131,13 +131,13 @@ p{margin:0}a{color:var(--link)}
 @media(min-width:960px){.sub{grid-template-columns:minmax(0,1.6fr) auto}.acts{justify-content:flex-end}}
 @media(min-width:1500px){.hero h1{max-width:17ch}}
 .board{list-style:none;margin:clamp(48px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
-.board li{padding:28px 20px 32px 0;border-bottom:1px solid var(--line)}
-.board li:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+.board li{padding:28px 16px 8px 0}
+
 .board .n{display:block;font:700 clamp(48px,6.4vw,92px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em;margin-left:-.05em;color:var(--ink)}
 .board .n small{font-size:.5em;color:var(--cob);margin-left:.04em}
 .board p{margin-top:12px;font-size:15px;line-height:1.4;color:var(--mute);max-width:24ch}
 .board p b{display:block;color:var(--ink);font-weight:600}
-@media(min-width:960px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.board li{border-bottom:0;padding-left:28px;border-left:1px solid var(--line)}.board li:first-child{padding-left:0;border-left:0}.board li:nth-child(2n){padding-left:28px}}
+@media(min-width:960px){.board{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}}
 html.js .rv .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.3em);animation:wup .8s var(--ease) forwards;animation-delay:calc(var(--i)*60ms + 80ms)}
 @keyframes wup{to{opacity:1;filter:blur(0);transform:none}}
 .hero .btn.sec svg{transition:transform .35s var(--ease)}.hero .btn.sec:hover svg{transform:translateY(3px)}
@@ -159,6 +159,8 @@ html.js .rv .w{display:inline-block;opacity:0;filter:blur(10px);transform:transl
    <li><span class="n num">~75<small>%</small></span><p><b>Less setup per laptop</b>with the imaging pipeline I built</p></li>
    <li><span class="n num">48<small>%</small></span><p><b>Of all commits</b>I wrote 439 of 921 on a 13-person codebase in 5 months</p></li>
    <li><span class="n num">1.9<small style="margin-left:.12em">M</small></span><p><b>Lines of code</b>across 50+ projects since 2020, in 10+ languages</p></li>
+   <li><span class="n num">~25<small>%</small></span><p><b>Less model training</b>for the same performance in my RL research</p></li>
+   <li><span class="n num">5+<small>yrs</small></span><p><b>Shipping for clients</b>as a freelance software engineer since 2021</p></li>
   </ul>
  </div>
 </section>
@@ -454,6 +456,16 @@ html.js .num.pop .d{animation:dpop .6s var(--spring) forwards;animation-delay:ca
 .filt button[aria-pressed=true]{color:#fff}
 html:not(.js) .filt button[aria-pressed=true],.filt.nogoo button[aria-pressed=true]{background:var(--cob)}
 .kit{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.own{margin:0 0 clamp(36px,4vw,56px)}
+.own>p{font:600 clamp(18px,1.4vw,21px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em;max-width:44ch;margin-bottom:12px}
+.own>p em{font-style:normal;color:var(--cob)}
+.stack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;counter-reset:s}
+.stack li{position:relative;padding:12px 0 14px;border-top:1px solid var(--line);counter-increment:s}
+.stack b{display:block;font:600 15px/1.2 "Inter Tight",sans-serif;color:var(--ink);margin-bottom:4px}
+.stack b::before{content:"0" counter(s) "  ";color:var(--link);font:600 12px Inter,sans-serif;letter-spacing:.06em;white-space:pre}
+.stack span{display:block;font-size:13.5px;line-height:1.4;color:var(--mute)}
+@media(min-width:700px){.stack{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .kit li{font-size:15px;font-weight:500;padding:10px 16px;border-radius:16px;background:var(--tile);transition:opacity .3s,transform .4s var(--spring)}
 .kit li.hide{display:none}
 .kit li.in{animation:kin .45s var(--spring) both;animation-delay:calc(var(--i)*18ms)}
@@ -469,6 +481,17 @@ html:not(.js) .filt button[aria-pressed=true],.filt.nogoo button[aria-pressed=tr
 <section class="band" id="toolkit" aria-labelledby="kit-h" style="padding-bottom:20px">
  <div class="wrap">
   <div class="shead"><h2 id="kit-h" class="t2">Toolkit. <span class="g">I work from assembly and CUDA up to React.</span></h2></div>
+  <div class="own">
+   <p>I own the whole path, <em>from the hardware a system boots on to the business results it delivers.</em></p>
+   <ol class="stack" aria-label="The layers I work across, from hardware to business results">
+    <li style="--k:0"><b>Hardware</b><span>Embedded systems, network boot over PXE</span></li>
+    <li style="--k:1"><b>Low level</b><span>Assembly, C and CUDA</span></li>
+    <li style="--k:2"><b>Systems</b><span>WinPE, Windows, Linux, PowerShell</span></li>
+    <li style="--k:3"><b>Data &amp; models</b><span>PyTorch, TensorFlow, scikit-learn</span></li>
+    <li style="--k:4"><b>Apps</b><span>Python, Go, Rust, React and TypeScript</span></li>
+    <li style="--k:5"><b>Business</b><span>Rollout, UAT and stakeholder demos, measured in hours saved and costs cut</span></li>
+   </ol>
+  </div>
   <div class="filt" id="filt" role="group" aria-label="Filter toolkit">
    <span class="goo" aria-hidden="true"><i></i><i></i></span>
    <button type="button" data-c="all" aria-pressed="true">All</button><button type="button" data-c="lang" aria-pressed="false">Languages</button><button type="button" data-c="ml" aria-pressed="false">ML &amp; data</button><button type="button" data-c="sys" aria-pressed="false">Systems</button><button type="button" data-c="ed" aria-pressed="false">Editors</button>
@@ -787,7 +810,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(mm.dataset
  /* Toolkit on the left, Education beside it */
  #toolkit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(48px,5vw,120px);align-items:start}
  #toolkit .wrap>*{grid-column:1}
- #toolkit .edu{grid-column:2;grid-row:1/span 4;margin-top:0}
+ #toolkit .edu{grid-column:2;grid-row:1/span 5;margin-top:0}
  .edu .tile{grid-template-columns:minmax(0,1fr)}
  #toolkit .edu h2{font-size:clamp(30px,3.3vw,76px)!important}
  .sub{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}
