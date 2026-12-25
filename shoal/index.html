@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoal, a browser for everyday life | Matthew August</title>
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Shoal is a browser for everyday life. Ask about any page, talk to it, have videos written down, and leave ads and trackers behind.">
+<meta property="og:title" content="Shoal, a browser for everyday life">
+<meta property="og:description" content="Ask about any page, talk to it, have videos written down, and leave ads and trackers behind.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matt-august.com/shoal/">
+<meta property="og:image" content="https://matt-august.com/shoal/media/ad-poster.jpg">
+<link rel="canonical" href="https://matt-august.com/shoal/">
+<link rel="icon" href="media/bubble.webp">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--tile:#141417;--ink:#f4f4f6;--mute:#a3a3ad;--line:#26262c;--cob:#4a6cff;--cobdeep:#3355f0;--soft:#1a2142;--link:#8fa6ff;--sea:#8fd3f7;
+--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,18px);--wmax:1520px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance;margin:0}
+p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
+.wrap{max-width:calc(var(--wmax) + 2*var(--g));margin-inline:auto;padding-inline:var(--g)}
+.band{padding-block:clamp(64px,9vw,136px) 0}
+/* below the hero, the column and headings follow the height of the screen, so a picture always leaves room for its heading */
+.band .head{font-size:clamp(32px,min(4.4vw,5.4svh),68px);margin-bottom:clamp(22px,min(3.4vw,3.6svh),48px)}
+.band .wrap{--fit:clamp(640px,96svh,1240px);max-width:calc(var(--fit) + 2*var(--g))}
+.head{max-width:30ch;font-size:clamp(32px,4.4vw,68px);margin-bottom:clamp(26px,3.4vw,48px)}.head span{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--spring)}
+.btn:active{transform:scale(.96)}.pri{background:var(--cob);color:#fff}.pri:hover{background:var(--cobdeep)}.sec{background:rgba(9,9,11,.5);color:var(--ink);border-color:rgba(255,255,255,.4)}.sec:hover{border-color:#fff}
+:focus-visible{outline:3px solid #ffb020;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}.skip:focus{top:12px}
+/* top bar, the same one as the homepage */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px/1 "Inter Tight",sans-serif;letter-spacing:-.01em;min-height:44px;white-space:nowrap}.mark img{width:32px;height:32px;border-radius:50%}
+.top nav{margin-left:auto;display:flex;gap:2px}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}.top nav a:hover{background:var(--soft)}
+@media(max-width:760px){.top nav a:not(.all){display:none}}
+/* hero */
+.hero{position:relative;isolation:isolate}
+.sea{position:absolute;inset:0 0 clamp(120px,19vw,300px);z-index:-1;overflow:hidden}.sea video,.sea img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.sea::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,22,40,.30),rgba(6,22,40,.05) 40%,rgba(6,22,40,.18) 70%,var(--bg))}
+.hero .wrap{display:grid;justify-items:center;text-align:center;padding-top:clamp(34px,5vw,72px)}
+.bub{width:clamp(96px,11vw,168px);height:auto;margin-bottom:-.6vw;animation:bob 7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-12px) rotate(4deg)}}
+.hero h1{font-size:clamp(84px,15vw,250px);font-weight:700;letter-spacing:-.055em;line-height:.92;text-shadow:0 6px 60px rgba(6,30,60,.35)}
+.hero .tag{font:600 clamp(22px,2.7vw,40px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;margin-top:clamp(10px,1.2vw,18px);text-shadow:0 2px 24px rgba(6,30,60,.55)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.win{border-radius:clamp(10px,1.3vw,20px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px -20px rgba(0,0,0,.75);width:100%;height:auto}
+.hero .win{width:min(1240px,100%);margin-top:clamp(34px,4.4vw,64px)}
+/* film */
+.film video{width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,26px);background:#000}
+.note{color:var(--mute);font-size:15px;margin-top:14px;max-width:70ch}
+.belief{display:grid;gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,52px);color:var(--mute);font-size:18px}.belief p{max-width:68ch}.belief .say{max-width:32ch;color:var(--ink);font:600 clamp(25px,3vw,46px)/1.18 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:pretty}.belief span{color:var(--mute)}
+/* what it does */
+.does{--r:clamp(72px,7vw,120px);--c:clamp(20px,2.4vw,36px);display:grid;gap:var(--r) var(--c)}
+.does figure{margin:0;position:relative}.does figure+figure::before{content:"";position:absolute;left:0;top:calc(var(--r)/-2);width:100%;height:1px;background:#3a3a44}.does .win{aspect-ratio:1440/888;object-fit:cover}
+.does figcaption{display:grid;gap:8px;margin-top:20px}.does h3{font-size:clamp(24px,2.3vw,34px)}.does p{color:var(--mute);max-width:58ch}
+@media(min-width:860px){.does{grid-template-columns:repeat(2,minmax(0,1fr))}.does figure:nth-child(even)::before{width:calc(200% + var(--c))}.does figure:nth-child(odd)::before{display:none}.does .wide{grid-column:1/-1}.does .wide figcaption{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:start}.does .wide h3{font-size:clamp(28px,min(3.4vw,4.2svh),52px)}.does .wide p{font-size:18px}}
+/* waters */
+.waters .stage{position:relative;border-radius:clamp(12px,1.6vw,26px);overflow:hidden;aspect-ratio:2560/1580;background:#1c2b3a}
+.waters .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}.waters .stage img.on{opacity:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pick button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--tile);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:background .2s}.pick button:hover{border-color:var(--mute)}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* private */
+.priv{display:grid;gap:clamp(28px,4vw,64px)}@media(min-width:980px){.priv{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.priv .win{position:sticky;top:92px}}
+.list{list-style:none;margin:0;padding:0}.list li{padding:18px 0;border-top:1px solid var(--line);color:var(--mute)}.list li:last-child{border-bottom:1px solid var(--line)}.list b{display:block;color:var(--ink);font:600 20px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+/* specs */
+.spec{width:100%;border-collapse:collapse}.spec caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:18px 0;border-top:1px solid var(--line)}.spec tr:last-child>*{border-bottom:1px solid var(--line)}
+.spec th{width:clamp(150px,22vw,320px);padding-right:24px;font:600 clamp(18px,1.6vw,22px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.015em}.spec td{color:var(--mute);max-width:80ch}.spec td b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.spec th,.spec td{display:block;width:auto;padding-right:0}.spec th{padding-bottom:0}.spec td{border-top:0;padding-top:6px}}
+.made{display:grid;gap:18px;max-width:68ch;font-size:18px;color:var(--mute)}.made b{color:var(--ink);font-weight:600}
+.foot{margin-top:clamp(72px,10vw,140px);border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:15px}.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}.foot a{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+ <a class="mark" href="/"><img src="../images/avatar.jpg" alt="" width="32" height="32">Matthew August</a>
+ <nav aria-label="On this page"><a href="#does">What it does</a><a href="#private">Privacy</a><a href="#specs">Specs</a><a class="all" href="/#work">All projects</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="name">
+ <div class="sea" aria-hidden="true"><video data-auto muted loop playsinline preload="metadata" poster="media/sea-poster.webp" src="media/sea.mp4"></video></div>
+ <div class="wrap">
+  <img class="bub" src="media/bubble.webp" width="560" height="560" alt="">
+  <h1 id="name">Shoal</h1>
+  <p class="tag">A browser for everyday life</p>
+  <div class="acts"><a class="btn pri" href="#film">Watch the ad</a><a class="btn sec" href="#specs">See the specs</a></div>
+  <img class="win" src="media/home-ocean.webp" width="1920" height="1185" alt="Shoal's new tab: a glass search bar and four site tiles floating over a moving ocean.">
+ </div>
+</section>
+
+<section class="band film" id="film" aria-labelledby="film-h"><div class="wrap">
+ <h2 class="head" id="film-h">See it in action.</h2>
+ <video controls playsinline preload="none" poster="media/ad-poster.jpg" width="1920" height="1080" aria-label="Shoal ad. Browser windows and lettering fly out of a frame that looks onto the sea."><source src="media/shoal-ad.mp4" type="video/mp4"></video>
+ <div class="belief">
+  <p class="say">I believe there's a large hole in the browser market: a browser that AI can really use, and that you can still trust. <span>So I built Shoal for both of you.</span></p>
+  <p>Your agents can read the page you're on, point at what matters and do the work with you. They get 26 tools for that, and not one can read your passwords. They ask before they spend, send, sign in or delete. With a new tab open, the whole browser takes about 360 MB. That's level with Chrome at about 370, with an ocean running.</p>
+ </div>
+</div></section>
+
+<section class="band" id="does" aria-labelledby="does-h"><div class="wrap">
+ <h2 class="head" id="does-h">It helps with the page you're on. <span>Recipes, videos, shopping, research.</span></h2>
+ <div class="does">
+  <figure class="wide"><video class="win" data-auto muted loop playsinline preload="none" poster="media/ask-poster.webp" src="media/ask.mp4" aria-label="A pizza recipe for four. Asked for two servings, Claude builds a small slider in the chat that rescales every ingredient."></video>
+   <figcaption><h3>Ask, and get something you can use.</h3><p>Cooking for two from a recipe for four? Ask Claude and it builds a little tool right inside the answer. The slider here really recalculates. Charts, comparisons and checklists work the same way, sealed off with no internet of their own.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/mark-poster.webp" src="media/mark.mp4" aria-label="On a page of harbor tides, Claude highlights the widest and calmest in different colors and labels them."></video><figcaption><h3>It shows you where.</h3><p>Answers point at the page itself. The words that matter get highlighted like a marker pen, in different colors, with a short label beside each.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/siren-poster.webp" src="media/siren.mp4" aria-label="On a grocery page, Siren is told to remember the page, scroll down and grab the table, and ticks off each step."></video><figcaption><h3>Tell Siren, by voice or typing.</h3><p>Siren opens, closes, sorts and searches. String a few things together and it works through them. It can learn your voice, so other people in the room get ignored.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/video-poster.webp" src="media/video.mp4" aria-label="The video panel scans a short film, charting light and movement and listing scenes and captions."></video><figcaption><h3>Skip to the good part.</h3><p>Every scene, how it moves and everything said, laid out beside the video. No captions? Speech recognition writes them on your own computer.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/tables-poster.webp" src="media/tables.mp4" aria-label="A page of groceries becomes a table, then a query lists everything under three dollars, cheapest first."></video><figcaption><h3>Keep any table.</h3><p>One click turns a table or a page of product cards into data you can sort, filter and save. SQL is there if you want it, and not if you don't.</p></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band waters" aria-labelledby="wat-h"><div class="wrap">
+ <h2 class="head" id="wat-h">Every new tab is a living sea. <span>Five places, a new one each day.</span></h2>
+ <div class="stage" id="stage"><img class="on" src="media/home-ocean.webp" alt="New tab over open blue water" width="1920" height="1185" loading="lazy"></div>
+ <div class="pick" id="pick" role="group" aria-label="Choose a water"><button type="button" data-w="ocean" aria-pressed="true">Blue Water</button><button type="button" data-w="beach" aria-pressed="false">Shoreline</button><button type="button" data-w="coral" aria-pressed="false">Reef Light</button><button type="button" data-w="yacht" aria-pressed="false">Under Way</button><button type="button" data-w="lake" aria-pressed="false">Tarn</button><button type="button" data-w="dark" aria-pressed="false">Blue Water, at night</button></div>
+ <p class="note">The water is drawn live, not played from a video. Its light follows the time of day.</p>
+</div></section>
+
+<section class="band" id="private" aria-labelledby="priv-h"><div class="wrap">
+ <h2 class="head" id="priv-h">Yours stays yours. <span>Protection is on from the start.</span></h2>
+ <div class="priv">
+  <ul class="list">
+   <li><b>Ads, trackers and cookie banners</b>Blocked and declined by default. Links lose their tracking codes, and surprise redirects and pop-ups wait for your yes.</li>
+   <li><b>Searches go through Tor</b>DuckDuckGo gets the question without your address. If Tor isn't ready, the search waits instead of leaking.</li>
+   <li><b>Incognito the AI can't see</b>It runs through Tor or your own VPN, forgets everything on closing, and has no tools in it at all.</li>
+   <li><b>Passwords</b>Encrypted with the system keychain, checked against known leaks without being sent anywhere, and importable from other browsers. The AI has no tool that can read them.</li>
+   <li><b>AI that asks first</b>Claude asks before it works on a site, and again before anything that spends, sends, signs in or deletes. Text hidden in a page to trick an AI is filtered out first.</li>
+   <li><b>Voice stays home</b>Speech is turned into words on your own computer.</li>
+  </ul>
+  <img class="win" src="media/privacy.webp" width="1920" height="1185" loading="lazy" alt="Security Center on its Privacy tab, with switches for ads and trackers, cookies, clean links and redirect warnings.">
+ </div>
+</div></section>
+
+<section class="band" id="specs" aria-labelledby="spec-h"><div class="wrap">
+ <h2 class="head" id="spec-h">Specs. <span>For people who read this part.</span></h2>
+ <table class="spec"><caption>Shoal specifications</caption><tbody>
+  <tr><th scope="row">Engine</th><td><b>Chromium 156</b> through Electron 45.8, so sites work the way they do in Chrome. Written in JavaScript.</td></tr>
+  <tr><th scope="row">Memory</th><td><b>About 360 MB</b> for the whole browser with a new tab open. Chrome 159 took about 370 and Firefox 145 between 330 and 660. Three runs each with fresh profiles on the same 2020 laptop. Idle tabs sleep after 10 minutes and come back with their scroll position.</td></tr>
+  <tr><th scope="row">New tab water</th><td>WebGL2, <b>33 MB</b> of graphics memory, given back after you leave the page. It rests when the window isn't in use.</td></tr>
+  <tr><th scope="row">Glass</th><td>Real-time refraction with SVG filters. Falls back to plain surfaces when the system asks for less transparency.</td></tr>
+  <tr><th scope="row">AI</th><td>Claude through <b>Claude Code</b> or an Anthropic API key, or local models with <b>Ollama</b>. 26 tools, from reading a page to building a widget.</td></tr>
+  <tr><th scope="row">Other agents</th><td>A local <b>MCP server</b> on 127.0.0.1. Closed by default, one token per paired agent, and each can be cut off in the Security Center.</td></tr>
+  <tr><th scope="row">Voice</th><td><b>whisper.cpp</b> for words, Silero for telling speech from noise, and a CAM++ voice print for telling you from everyone else.</td></tr>
+  <tr><th scope="row">Video</th><td>Whole-video scans of up to 160 pictures. Light, movement, loudness and scenes, plus transcripts you can save as text or subtitles.</td></tr>
+  <tr><th scope="row">Data</th><td><b>SQLite 3.54</b> for history, remembered pages and saved tables. Copies out as CSV or Python.</td></tr>
+  <tr><th scope="row">Blocking</th><td>EasyList, EasyPrivacy, Peter Lowe's list and uBlock Origin's filters, with a firewall for your own rules and URLhaus for malware sites.</td></tr>
+  <tr><th scope="row">Private routes</th><td>Tor, a WireGuard VPN file of your own, or a proxy. If the tunnel drops, pages stop loading.</td></tr>
+  <tr><th scope="row">Settings</th><td>47 saved options in 12 searchable sections, which can move to another computer as a file.</td></tr>
+  <tr><th scope="row">Tests</th><td><b>48 automated checks</b> drive the real browser from end to end, including the ones that try to break in.</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" aria-labelledby="made-h"><div class="wrap">
+ <h2 class="head" id="made-h">How it got made. <span>December 2026.</span></h2>
+ <div class="made">
+  <p>My focus is data science, so I designed Shoal around one question: what can you do with what's on this page? <b>A table becomes data you can query. A video becomes a timeline and a transcript. An answer can point at the words that matter, or become a tool you can use.</b></p>
+  <p>I set the design, the behavior and the safety limits, and built it in JavaScript with Electron, SQLite for the data, WebGL for the water, whisper.cpp for speech, Playwright for testing and Claude Code for writing code. Using it myself shapes what comes next. Highlights on the page, widgets in the chat and a video panel that keeps up when you swipe all came from that.</p>
+  <p>Shoal is a working browser, up and running today. It isn't a public download yet, so <a href="mailto:mja7634@rit.edu?subject=Shoal">email me</a> if you'd like to see it.</p>
+  <p class="note">Everything Shoal does in the ad is real. It worked through each task on a real system, and Claude's answers weren't scripted. The footage is edited for time and close-ups, on sample websites with <a href="credits.txt">public domain photos</a>.</p>
+ </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Matthew August, Rochester, NY</span><a href="/#work">Back to all projects</a></div></footer>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, vids=[...document.querySelectorAll('video[data-auto]')];
+if(!calm&&'IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause();}),{threshold:.25});vids.forEach(v=>o.observe(v));}
+else vids.forEach(v=>{v.controls=!v.closest('.sea');});
+const stage=document.getElementById('stage'), pick=document.getElementById('pick');
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;[...pick.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const i=new Image();i.alt='New tab: '+b.textContent;i.width=1920;i.height=1185;i.onload=()=>{stage.append(i);i.getBoundingClientRect();i.classList.add('on');const old=[...stage.children].slice(0,-1);setTimeout(()=>old.forEach(x=>x.remove()),calm?0:750);};i.src='media/home-'+b.dataset.w+'.webp';});
+}
+</script>
+</body>
+</html>
