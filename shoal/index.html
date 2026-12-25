@@ -62,11 +62,19 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
 .film video{width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,26px);background:#000}
 .note{color:var(--mute);font-size:15px;margin-top:14px;max-width:70ch}
 .belief{display:grid;gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,52px);color:var(--mute);font-size:18px}.belief p{max-width:68ch}.belief .say{max-width:32ch;color:var(--ink);font:600 clamp(25px,3vw,46px)/1.18 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;text-wrap:pretty}.belief span{color:var(--mute)}
+/* siren */
+.siren .top2{display:flex;align-items:center;gap:clamp(16px,2vw,30px);margin-bottom:clamp(22px,min(3.4vw,3.6svh),48px)}.siren .head{margin:0}.siren .head span{display:inline-block}
+.wave{display:flex;align-items:center;gap:clamp(4px,.5vw,7px);height:clamp(52px,9svh,92px);flex:none}.wave i{width:clamp(6px,.6vw,9px);border-radius:9px;background:var(--sea);animation:hum 1.5s ease-in-out infinite alternate}.wave i:nth-child(1){height:34%}.wave i:nth-child(2){height:66%;animation-delay:-.5s}.wave i:nth-child(3){height:100%;animation-delay:-.9s}.wave i:nth-child(4){height:58%;animation-delay:-.2s}.wave i:nth-child(5){height:30%;animation-delay:-1.1s}@keyframes hum{to{transform:scaleY(.45)}}
+.siren video{width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(12px,1.6vw,26px);background:#101a22}
+.lede{max-width:44ch;text-wrap:balance;margin-top:clamp(24px,3vw,44px);font:600 clamp(22px,2.4vw,34px)/1.25 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;color:var(--mute)}.lede b{color:var(--ink);font-weight:600}
+.says{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0}.says li{display:grid;gap:8px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}.says li:last-child{border-bottom:1px solid var(--line)}.says q{justify-self:start;padding:11px 20px;border-radius:24px;background:#dcecf8;color:#10233a;font-weight:600;quotes:none}
+@media(min-width:760px){.says li{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.sure{display:grid;gap:26px clamp(20px,2.4vw,36px);margin-top:clamp(32px,4vw,56px)}.sure p{color:var(--mute)}.sure b{display:block;color:var(--ink);font:600 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.015em;margin-bottom:4px}@media(min-width:760px){.sure{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* what it does */
 .does{--r:clamp(72px,7vw,120px);--c:clamp(20px,2.4vw,36px);display:grid;gap:var(--r) var(--c)}
 .does figure{margin:0;position:relative}.does figure+figure::before{content:"";position:absolute;left:0;top:calc(var(--r)/-2);width:100%;height:1px;background:#3a3a44}.does .win{aspect-ratio:1440/888;object-fit:cover}
 .does figcaption{display:grid;gap:8px;margin-top:20px}.does h3{font-size:clamp(24px,2.3vw,34px)}.does p{color:var(--mute);max-width:58ch}
-@media(min-width:860px){.does{grid-template-columns:repeat(2,minmax(0,1fr))}.does figure:nth-child(even)::before{width:calc(200% + var(--c))}.does figure:nth-child(odd)::before{display:none}.does .wide{grid-column:1/-1}.does .wide figcaption{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:start}.does .wide h3{font-size:clamp(28px,min(3.4vw,4.2svh),52px)}.does .wide p{font-size:18px}}
+@media(min-width:860px){.does{grid-template-columns:repeat(2,minmax(0,1fr))}.does figure:nth-child(odd)::before{width:calc(200% + var(--c))}.does figure:nth-child(even)::before{display:none}.does .wide{grid-column:1/-1}.does .wide figcaption{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:start}.does .wide h3{font-size:clamp(28px,min(3.4vw,4.2svh),52px)}.does .wide p{font-size:18px}}
 /* waters */
 .waters .stage{position:relative;border-radius:clamp(12px,1.6vw,26px);overflow:hidden;aspect-ratio:2560/1580;background:#1c2b3a}
 .waters .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}.waters .stage img.on{opacity:1}
@@ -88,7 +96,7 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
  <a class="mark" href="/"><img src="../images/avatar.jpg" alt="" width="32" height="32">Matthew August</a>
- <nav aria-label="On this page"><a href="#does">What it does</a><a href="#private">Privacy</a><a href="#specs">Specs</a><a class="all" href="/#work">All projects</a></nav>
+ <nav aria-label="On this page"><a href="#siren">Siren</a><a href="#does">What it does</a><a href="#private">Privacy</a><a href="#specs">Specs</a><a class="all" href="/#work">All projects</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="name">
@@ -111,13 +119,30 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
  </div>
 </div></section>
 
+<section class="band siren" id="siren" aria-labelledby="siren-h"><div class="wrap">
+ <div class="top2"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h2 class="head" id="siren-h">Meet Siren. <span>Say it, and it's done.</span></h2></div>
+ <video data-auto muted loop playsinline preload="none" poster="media/siren-poster.webp" src="media/siren.mp4" aria-label="On a sample grocery site, Siren is told to add a dozen eggs to the cart then check out. It adds them, opens the cart, asks before pressing Place order, and the order goes through once approved."></video>
+ <p class="lede"><b>Siren runs the browser for you, by voice or typing.</b> Ask for one thing or a whole list, and watch each step get ticked off.</p>
+ <ul class="says" aria-label="Things you can say to Siren">
+  <li><q>Close everything but YouTube</q><span>Keeps that tab and closes the rest. “Bring them back” undoes it.</span></li>
+  <li><q>Search for dog toys on Amazon</q><span>Goes straight to Amazon's own results.</span></li>
+  <li><q>Find the top three PCs and build a table</q><span>Your agent searches the web and saves what it finds as a table.</span></li>
+  <li><q>Remember this page then grab the table</q><span>Does both, in order, and keeps the table for later.</span></li>
+ </ul>
+ <div class="sure">
+  <p><b>It knows your voice.</b>Read it a few lines and it learns how you sound, so other people in the room get ignored.</p>
+  <p><b>Quick things stay quick.</b>Tabs, searches, scrolling and tables run right in the browser, with no AI call. Bigger jobs go to your agent.</p>
+  <p><b>Your voice stays home.</b>Speech is turned into words on your own computer.</p>
+  <p><b>You have the last word.</b>It asks before it presses anything that spends or sends. Say “stop” and it stops.</p>
+ </div>
+</div></section>
+
 <section class="band" id="does" aria-labelledby="does-h"><div class="wrap">
  <h2 class="head" id="does-h">It helps with the page you're on. <span>Recipes, videos, shopping, research.</span></h2>
  <div class="does">
-  <figure class="wide"><video class="win" data-auto muted loop playsinline preload="none" poster="media/ask-poster.webp" src="media/ask.mp4" aria-label="A pizza recipe for four. Asked for two servings, Claude builds a small slider in the chat that rescales every ingredient."></video>
-   <figcaption><h3>Ask, and get something you can use.</h3><p>Cooking for two from a recipe for four? Ask Claude and it builds a little tool right inside the answer. The slider here really recalculates. Charts, comparisons and checklists work the same way, sealed off with no internet of their own.</p></figcaption></figure>
-  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/mark-poster.webp" src="media/mark.mp4" aria-label="On a page of harbor tides, Claude highlights the widest and calmest in different colors and labels them."></video><figcaption><h3>It shows you where.</h3><p>Answers point at the page itself. The words that matter get highlighted like a marker pen, in different colors, with a short label beside each.</p></figcaption></figure>
-  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/siren-poster.webp" src="media/siren.mp4" aria-label="On a grocery page, Siren is told to remember the page, scroll down and grab the table, and ticks off each step."></video><figcaption><h3>Tell Siren, by voice or typing.</h3><p>Siren opens, closes, sorts and searches. String a few things together and it works through them. It can learn your voice, so other people in the room get ignored.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/ask-poster.webp" src="media/ask.mp4" aria-label="A pizza recipe for four. Asked for two servings, the AI builds a small slider in the chat that rescales every ingredient."></video>
+   <figcaption><h3>Ask, and get something you can use.</h3><p>Cooking for two from a recipe for four? Ask your AI and it builds a little tool right inside the answer. The slider here really recalculates. Charts, comparisons and checklists work the same way, sealed off with no internet of their own.</p></figcaption></figure>
+  <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/mark-poster.webp" src="media/mark.mp4" aria-label="On a page of harbor tides, the AI highlights the widest and calmest in different colors and labels them."></video><figcaption><h3>It shows you where.</h3><p>Answers point at the page itself. The words that matter get highlighted like a marker pen, in different colors, with a short label beside each.</p></figcaption></figure>
   <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/video-poster.webp" src="media/video.mp4" aria-label="The video panel scans a short film, charting light and movement and listing scenes and captions."></video><figcaption><h3>Skip to the good part.</h3><p>Every scene, how it moves and everything said, laid out beside the video. No captions? Speech recognition writes them on your own computer.</p></figcaption></figure>
   <figure><video class="win" data-auto muted loop playsinline preload="none" poster="media/tables-poster.webp" src="media/tables.mp4" aria-label="A page of groceries becomes a table, then a query lists everything under three dollars, cheapest first."></video><figcaption><h3>Keep any table.</h3><p>One click turns a table or a page of product cards into data you can sort, filter and save. SQL is there if you want it, and not if you don't.</p></figcaption></figure>
  </div>
@@ -138,8 +163,7 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
    <li><b>Searches go through Tor</b>DuckDuckGo gets the question without your address. If Tor isn't ready, the search waits instead of leaking.</li>
    <li><b>Incognito the AI can't see</b>It runs through Tor or your own VPN, forgets everything on closing, and has no tools in it at all.</li>
    <li><b>Passwords</b>Encrypted with the system keychain, checked against known leaks without being sent anywhere, and importable from other browsers. The AI has no tool that can read them.</li>
-   <li><b>AI that asks first</b>Claude asks before it works on a site, and again before anything that spends, sends, signs in or deletes. Text hidden in a page to trick an AI is filtered out first.</li>
-   <li><b>Voice stays home</b>Speech is turned into words on your own computer.</li>
+   <li><b>AI that asks first</b>Your AI asks before it works on a site, and again before anything that spends, sends, signs in or deletes. Text hidden in a page to trick an AI is filtered out first.</li>
   </ul>
   <img class="win" src="media/privacy.webp" width="1920" height="1185" loading="lazy" alt="Security Center on its Privacy tab, with switches for ads and trackers, cookies, clean links and redirect warnings.">
  </div>
@@ -152,7 +176,7 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
   <tr><th scope="row">Memory</th><td><b>About 360 MB</b> for the whole browser with a new tab open. Chrome 159 took about 370 and Firefox 145 between 330 and 660. Three runs each with fresh profiles on the same 2020 laptop. Idle tabs sleep after 10 minutes and come back with their scroll position.</td></tr>
   <tr><th scope="row">New tab water</th><td>WebGL2, <b>33 MB</b> of graphics memory, given back after you leave the page. It rests when the window isn't in use.</td></tr>
   <tr><th scope="row">Glass</th><td>Real-time refraction with SVG filters. Falls back to plain surfaces when the system asks for less transparency.</td></tr>
-  <tr><th scope="row">AI</th><td>Claude through <b>Claude Code</b> or an Anthropic API key, or local models with <b>Ollama</b>. 26 tools, from reading a page to building a widget.</td></tr>
+  <tr><th scope="row">AI</th><td><b>Bring your own.</b> Any agent that speaks MCP can connect. Claude and local models through Ollama are built in today. 26 tools, from reading a page to building a widget.</td></tr>
   <tr><th scope="row">Other agents</th><td>A local <b>MCP server</b> on 127.0.0.1. Closed by default, one token per paired agent, and each can be cut off in the Security Center.</td></tr>
   <tr><th scope="row">Voice</th><td><b>whisper.cpp</b> for words, Silero for telling speech from noise, and a CAM++ voice print for telling you from everyone else.</td></tr>
   <tr><th scope="row">Video</th><td>Whole-video scans of up to 160 pictures. Light, movement, loudness and scenes, plus transcripts you can save as text or subtitles.</td></tr>
@@ -170,7 +194,7 @@ p{margin:0}a{color:var(--link)}img,video{display:block;max-width:100%}
   <p>My focus is data science, so I designed Shoal around one question: what can you do with what's on this page? <b>A table becomes data you can query. A video becomes a timeline and a transcript. An answer can point at the words that matter, or become a tool you can use.</b></p>
   <p>I set the design, the behavior and the safety limits, and built it in JavaScript with Electron, SQLite for the data, WebGL for the water, whisper.cpp for speech, Playwright for testing and Claude Code for writing code. Using it myself shapes what comes next. Highlights on the page, widgets in the chat and a video panel that keeps up when you swipe all came from that.</p>
   <p>Shoal is a working browser, up and running today. It isn't a public download yet, so <a href="mailto:mja7634@rit.edu?subject=Shoal">email me</a> if you'd like to see it.</p>
-  <p class="note">Everything Shoal does in the ad is real. It worked through each task on a real system, and Claude's answers weren't scripted. The footage is edited for time and close-ups, on sample websites with <a href="credits.txt">public domain photos</a>.</p>
+  <p class="note">Everything Shoal does in the ad is real. It worked through each task on a real system, and the AI's answers weren't scripted. The footage is edited for time and close-ups, on sample websites with <a href="credits.txt">public domain photos</a>.</p>
  </div>
 </div></section>
 </main>
